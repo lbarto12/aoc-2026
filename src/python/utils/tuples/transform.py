@@ -1,4 +1,4 @@
-from python.utils.types import Vec2
+from utils.types import Vec2
 
 
 def t_add[T: (int, float)](a: Vec2[T], b: Vec2[T]) -> Vec2[T]:

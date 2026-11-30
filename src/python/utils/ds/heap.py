@@ -2,8 +2,8 @@ from collections.abc import Iterable
 import heapq
 from typing import override
 
-from python.utils.abstract.heap import Heap
-from python.utils.protocols import Comparable
+from utils.abstract.heap import Heap
+from utils.protocols import Comparable
 
 
 class MinHeap[T: Comparable](Heap[T]):

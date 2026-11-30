@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from python.utils.protocols import Comparable
+from utils.protocols import Comparable
 
 
 class Heap[T: Comparable](ABC):

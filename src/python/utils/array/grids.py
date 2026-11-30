@@ -1,7 +1,7 @@
 from collections.abc import Generator, Iterable
 
-from python.utils.tuples.transform import t_add
-from python.utils.types import P2D, Grid
+from utils.tuples.transform import t_add
+from utils.types import P2D, Grid
 
 
 def adjacent(pos: P2D) -> Generator[tuple[int, int]]:
