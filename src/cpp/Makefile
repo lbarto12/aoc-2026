@@ -69,8 +69,3 @@ new:
 	touch days/day_$(d)/common.h days/day_$(d)/types.h
 	cmake -S . -B $(BUILD_DIR)
 
-
-define run
-	build
-
-endef
