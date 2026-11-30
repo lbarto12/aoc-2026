@@ -67,6 +67,7 @@ new:
 	done
 	printf '%s\n' "$$LOAD_TEMPLATE" > days/day_$(d)/load.h
 	touch days/day_$(d)/common.h days/day_$(d)/types.h
+	cmake -S . -B $(BUILD_DIR)
 
 
 define run
