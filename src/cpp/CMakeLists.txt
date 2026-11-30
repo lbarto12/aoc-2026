@@ -17,7 +17,4 @@ file(GLOB DAY_MAINS CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} days/
 foreach(main ${DAY_MAINS})
     string(REGEX REPLACE "^days/(day_[^/]+)/(p[^/]+)/main.cpp$" "\\1_\\2" target ${main})
     add_executable(${target} ${main})
-    target_link_libraries(${target} PRIVATE aoclib)
-    get_filename_component(part_dir ${main} DIRECTORY)
-    target_compile_definitions(${target} PRIVATE IN_PATH="${CMAKE_CURRENT_SOURCE_DIR}/${part_dir}/in.txt")
-endforeach()
+    target_link_libraries(${target} PRIVATE aoclib)endforeach()
