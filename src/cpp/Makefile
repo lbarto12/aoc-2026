@@ -60,10 +60,10 @@ new:
 	$(if $(d),,$(error usage: make new d=<day>))
 	mkdir -p days
 	mkdir days/day_$(d)
+	touch days/day_$(d)/in.txt;
 	@for i in 1 2; do \
 		mkdir days/day_$(d)/p$$i; \
-		touch days/day_$(d)/p$$i/in.txt; \
-		printf '%s\n' "$$MAIN_TEMPLATE" | sed "s#IN_PATH#\"days/day_$(d)/p$$i/in.txt\"#" > days/day_$(d)/p$$i/main.cpp; \
+		printf '%s\n' "$$MAIN_TEMPLATE" | sed "s#IN_PATH#\"days/day_$(d)/in.txt\"#" > days/day_$(d)/p$$i/main.cpp; \
 	done
 	printf '%s\n' "$$LOAD_TEMPLATE" > days/day_$(d)/load.h
 	touch days/day_$(d)/common.h days/day_$(d)/types.h
