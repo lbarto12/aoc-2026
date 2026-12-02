@@ -1,10 +1,8 @@
-from collections import Counter
-
 from ..load import load
 
 
 def solve(data: str) -> int:
-    return sum(x * 6 for _, x in Counter(data).items()) - 5
+    return 6 * len(data) - 5
 
 
 if __name__ == "__main__":
