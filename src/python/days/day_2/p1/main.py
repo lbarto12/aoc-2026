@@ -1,11 +1,11 @@
 from ..load import load
 
-inst: str = "roygbv"
-
 
 def solve(data: str) -> int:
-    p = 1
-    for x, i in enumerate(data):
+    inst: str = "roygbv"
+
+    p: int = 1
+    for i in data:
         while inst[p % 6] != i:
             p += 1
         p += 1
