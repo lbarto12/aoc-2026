@@ -21,14 +21,13 @@ def solve(data: list[str]) -> int:
         (x, y) for x, row in enumerate(data) for y, c in enumerate(row) if c == "#"
     }
 
-    res: int = 0
-    it = sorted(list(trees), key=lambda x: (x[1], x[0]))
-    for i, a in enumerate(it):
-        for b in it[i + 1 :]:
-            if b[0] > a[0]:
-                res += int(has_square(trees, a, b))
-
-    return res
+    it: list[Vec2[int]] = sorted(list(trees), key=lambda x: (x[1], x[0]))
+    return sum(
+        has_square(trees, a, b)
+        for i, a in enumerate(it)
+        for b in it[i + 1 :]
+        if b[0] > a[0]
+    )
 
 
 if __name__ == "__main__":
