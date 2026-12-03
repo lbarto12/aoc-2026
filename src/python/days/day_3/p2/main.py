@@ -1,3 +1,5 @@
+from itertools import combinations
+
 from utils.tuples.transform import rotate_cw, t_add
 from utils.types import Vec2
 
@@ -22,12 +24,7 @@ def solve(data: list[str]) -> int:
     }
 
     it: list[Vec2[int]] = sorted(list(trees), key=lambda x: (x[1], x[0]))
-    return sum(
-        has_square(trees, a, b)
-        for i, a in enumerate(it)
-        for b in it[i + 1 :]
-        if b[0] > a[0]
-    )
+    return sum(has_square(trees, a, b) for a, b in combinations(it, 2) if b[0] > a[0])
 
 
 if __name__ == "__main__":
