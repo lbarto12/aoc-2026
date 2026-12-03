@@ -7,12 +7,7 @@ vec2<long> rotate(const vec2<long>& p) { return {-p.y, p.x}; }
 
 bool hasSquare(const set<vec2<long>>& trees, vec2<long> a, vec2<long> b) {
     vec2<long> v = {b.x - a.x, b.y - a.y};
-    v = rotate(v);
-    vec2<long> c = b + v;
-    v = rotate(v);
-    vec2<long> d = c + v;
-
-    return set<vec2<long>>{c, d}.intersection(trees).size() == 2;
+    return set<vec2<long>>{a + rotate(v), b + rotate(v)}.intersection(trees).size() == 2;
 }
 
 int solve(const vec<str>& data) {
