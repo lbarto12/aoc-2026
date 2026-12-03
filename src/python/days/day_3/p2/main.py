@@ -9,12 +9,7 @@ from ..load import load
 def has_square(trees: set[Vec2[int]], a: Vec2[int], b: Vec2[int]) -> bool:
     v: Vec2[int] = (b[0] - a[0], b[1] - a[1])
     return (
-        len(
-            trees.intersection(
-                {c := t_add(b, v := rotate_cw(v)), t_add(c, rotate_cw(v))}
-            )
-        )
-        == 2
+        len(trees.intersection({t_add(b, rotate_cw(v)), t_add(a, rotate_cw(v))})) == 2
     )
 
 
