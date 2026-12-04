@@ -69,7 +69,7 @@ Then we infer the points `c` and `d`:
 ```
 
 
-And finally, we check whether `c` and `d` are both also int `trees`:
+And finally, we check whether `c` and `d` are both also in `trees`, forming `s`:
 
 ```python
     return len(trees.intersection({c, d})) == 2 # true if both c and d exist in trees
