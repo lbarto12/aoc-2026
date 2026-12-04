@@ -39,10 +39,10 @@ For the second part, we need to construct a formula that accounts for rotated sq
 
 Since squares, even when rotated on a integer-only 2d vector space, retain their properties of even side lengths, and uniform 90 degree internal angles, we can develop a vector `v` between two corners `a` and `b` of the square and extrapolate the result by rotating `v` 90 degrees clockwise from `a` and `b`.
 
-Once we have obtained the initial vector, and then the rotated vector `v` between points `a` and `b`, we can find points `c` and `d`:
+Once we have obtained the initial vector `v`, and then the rotated vector `v'` between points `a` and `b`, we can find points `c` and `d`:
 
-`c = a + v`
-`d = b + v`
+`c = a + v'`
+`d = b + v'`
 
 <img width="1232" height="982" alt="image" src="https://github.com/user-attachments/assets/910be788-a50d-448f-b03d-af18990d840c" />
 
