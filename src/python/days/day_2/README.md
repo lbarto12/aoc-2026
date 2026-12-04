@@ -25,6 +25,6 @@ return p - 1
 
 Part 2 says we can now order the instructions however we like, and asks for the longest possible distance travelled. This had a much more interesting mathematical property, facilitated by the provided input.
 
-For starters, the longest possible distance between two instructions i<sub>1</sub>, is if those instructions are the same. The distance covered would be 
+For starters, the longest possible distance between two instructions `i₀` and `i₁`, is if those instructions are the same color. The distance covered would be 
 
 If we assume that our input contains all of the colors in `"roygbv"`
