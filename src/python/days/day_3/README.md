@@ -44,6 +44,8 @@ Once we have obtained the initial vector, and then the rotated vector `v` betwee
 `c = a + v`
 `d = b + v`
 
+<img width="1232" height="982" alt="image" src="https://github.com/user-attachments/assets/910be788-a50d-448f-b03d-af18990d840c" />
+
 And thus, the rotated square `x` has points `{a, b, c, d}`
 
 We prepare the data the same way we did in part 1., and define a function for checking if points `a` and `b` can extrapolate points `c` and `d` to form a square `s` in `trees`
@@ -57,7 +59,6 @@ In this function, we calculate the initial vector `v` between `a` and `b`, and r
 
 ```python
     v: Vec2[int] = rotate_cw((b[0] - a[0], b[1] - a[1]))
-
 ```
 
 Then we infer the points `c` and `d`:
