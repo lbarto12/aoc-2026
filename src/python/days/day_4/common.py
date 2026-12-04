@@ -4,20 +4,18 @@ def try_fold(s: str) -> int:
     for n in range(1, len(fold) + 1):
         rep: list[str] = fold[:n]
 
-        i: int = n
-        while i <= len(fold):
+        for i in range(n, len(fold) + n, n):
             for x in range(n):
                 if i + x >= len(fold):
                     return len(rep)
                 opts: set[str] = {rep[x], fold[i + x]}
                 if len(opts) == 2:
                     if "?" in opts:
-                        (item,) = opts - {"?"}
-                        rep[x] = item
+                        (o,) = opts - {"?"}
+                        rep[x] = o
                     else:
                         break
             else:
-                i += n
                 continue
             break
 
