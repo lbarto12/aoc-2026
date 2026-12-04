@@ -52,8 +52,8 @@ We prepare the data the same way we did in part 1., and define a function for ch
 
 ```python
 def has_square(trees: set[Vec2[int]], a: Vec2[int], b: Vec2[int]) -> bool:
-```
     ...
+```
 
 In this function, we calculate the initial vector `v` between `a` and `b`, and rotate it:
 
