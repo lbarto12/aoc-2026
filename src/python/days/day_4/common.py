@@ -1,22 +1,16 @@
 def try_fold(s: str) -> int:
-    fold: list[str] = list(s.strip("?") or "?")
+    fold: str = s.strip("?") or "?"
 
     for n in range(1, len(fold) + 1):
-        rep: list[str] = fold[:n]
+        rep: list[str] = list(fold[:n])
 
-        for i in range(n, len(fold) + n, n):
-            for x in range(n):
-                if i + x >= len(fold):
-                    return len(rep)
-                opts: set[str] = {rep[x], fold[i + x]}
-                if len(opts) == 2:
-                    if "?" in opts:
-                        (o,) = opts - {"?"}
-                        rep[x] = o
-                    else:
-                        break
-            else:
-                continue
-            break
+        for i in range(n, len(fold)):
+            c, r = fold[i], rep[i % n]
+            if r == "?":
+                rep[i % n] = c
+            elif c != "?" and c != r:
+                break
+        else:
+            return n
 
     return -1
