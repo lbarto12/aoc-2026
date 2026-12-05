@@ -6,7 +6,7 @@ using namespace aoc;
 
 inline vec<button> load(const str& path) {
     vec<str> buttons = File(path).read().strip().split(" ");
-    vec<std::function<str(str)>> funcs;
+    vec<button> funcs;
 
     for (const str& button : buttons) {
         str c = button(1, -1);
