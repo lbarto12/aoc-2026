@@ -22,12 +22,9 @@ For the first part, we only need to consider the first `3` button presses. So th
 
 The general logic here is this:
 
-
 ```math
-R \(= \bigcup_{k=1}^{3} \left\{ \text{int}\big((f_k \circ \dots \circ f_1)(s_0)\big) \;\middle\vert{}\; f_1, \dots, f_k \in B \right\}\)
+\(\text{Result} = \sum_{x \in R} x, \quad \text{where } R = \bigcup_{k=1}^{3} \left\{ \text{int}\big((f_k \circ \dots \circ f_1)(s_0)\big) \;\middle\vert{}\; f_1, \dots, f_k \in B \right\}\)
 ```
-
-
 
 So in python:
 
