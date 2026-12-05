@@ -52,9 +52,10 @@ The concept here is that
 
 ```math
 \text{Result} = \sum_{s \in S} \text{int}(s)
+```
 
+```math
 S = \{ s_0 \} \cup \left\{ f(s) \;\middle\vert{}\; s \in S, \; f \in B, \; |f(s)| \leq 4 \right\}
-
 ```
 
 
