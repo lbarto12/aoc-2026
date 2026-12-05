@@ -46,7 +46,7 @@ return sum(res)
 
 The second part requires that we find how many distinct numbers < `9999` can be found with infinite button presses.
 
-We require a BFS, as we will not know the total number of functions required to map all combinations if `B`.
+We require a BFS, as we will not know the total number of functions required to map all combinations of `B`.
 
 The concept again is to map all sequences to some number between `0-9999`. Because multiple distinct sequences can result in the same output number, we can assert that any sequence of functions that leads to a number we've seen before can be terminated; since any superset of this sequence will have been considered by the chain that considered this number the first.
 
