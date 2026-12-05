@@ -7,11 +7,11 @@ def solve(buttons: list[Callable[[str], str]]) -> int:
     res: set[int] = set()
 
     for f in buttons:
-        res.add(int(f("0")))
+        res.add(int(a := f("0")))
         for g in buttons:
-            res.add(int(g(f("0"))))
+            res.add(int(b := g(a)))
             for h in buttons:
-                res.add(int(h(g(f("0")))))
+                res.add(int(h(b)))
 
     return sum(res)
 
