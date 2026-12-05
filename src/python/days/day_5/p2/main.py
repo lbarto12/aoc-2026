@@ -1,10 +1,11 @@
 from collections import deque
-from typing import Callable
+
+from days.day_5.types import Button
 
 from ..load import load
 
 
-def solve(buttons: list[Callable[[str], str]]) -> int:
+def solve(buttons: list[Button]) -> int:
     seen: set[str] = set()
     q: deque[str] = deque(["0"])
 

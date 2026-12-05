@@ -1,10 +1,12 @@
-from typing import Callable, cast
+from typing import cast
+
+from days.day_5.types import Button
 
 
-def load(path: str) -> list[Callable[[str], str]]:
+def load(path: str) -> list[Button]:
     with open(path) as file:
         buttons: list[str] = file.read().strip().split(" ")
-        funcs: list[Callable[[str], str]] = []
+        funcs: list[Button] = []
 
         for button in buttons:
             c: str = button[1:-1]
