@@ -28,6 +28,8 @@ The general logic here is this:
 R \(= \bigcup_{k=1}^{3} \left\{ \text{int}\big((f_k \circ \dots \circ f_1)(s_0)\big) \;\middle\vert{}\; f_1, \dots, f_k \in B \right\}\)
 ```
 
+
+
 So in python:
 
 ```python
