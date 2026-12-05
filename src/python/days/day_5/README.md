@@ -18,7 +18,7 @@ The actual transformations are less important than deciding the correct combinat
 
 # Part 1
 
-For the first part, we only need to consider the first `3` button presses. So the real optimization here is to not recount functions selected by using generic combinations helpers.
+For the first part, we only need to consider the first `3` button presses. So the real optimization here is to not recount functions selected by not using generic combinations helpers.
 
 The general logic here is this:
 
@@ -29,5 +29,32 @@ Result = \sum_{x \in R} x, \quad \text{where } R = \bigcup_{k=1}^{3} \left\{ \te
 So in python:
 
 ```python
+res: set[int] = set()
+
+for f in buttons:
+    res.add(int(a := f("0")))
+    for g in buttons:
+        res.add(int(b := g(a)))
+        for h in buttons:
+            res.add(int(h(b)))
+
+return sum(res)
+```
+
+
+# Part 2
+
+The second part requires that we find how many distinct numbers can be found with infinite button presses.
+
+We require a BFS, as we will not know the total number of functions required to map all combinations if `B`.
+
+The concept here is that
+
+```math
+\text{Result} = \sum_{s \in S} \text{int}(s)
+
+S = \{ s_0 \} \cup \left\{ f(s) \;\middle\vert{}\; s \in S, \; f \in B, \; |f(s)| \leq 4 \right\}
 
 ```
+
+
