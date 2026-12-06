@@ -1,5 +1,7 @@
 from collections import defaultdict, deque
-from math import sqrt
+from itertools import combinations, product
+from tabnanny import check
+from typing import cast
 
 from utils.types import Vec2
 
@@ -8,7 +10,7 @@ from ..load import load
 
 def d(data: defaultdict[int, set[int]], start: int, end: int) -> int:
     seen: set[int] = set()
-    q = deque[tuple[int, int]]([(start, 0)])
+    q: deque[tuple[int, int]] = deque([(start, 0)])
     while q:
         nxt, dist = q.popleft()
 
@@ -28,41 +30,40 @@ def dxy(a: Vec2[int], b: Vec2[int]) -> int:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def solve(data: defaultdict[int, set[int]]) -> int:
-    a = d(data, 1, 2026)
-    b = d(data, 2, 2026)
-    c = d(data, 3, 2026)
-    one, two, three = (47, 30), (29, 59), (56, 35)
-    print(a, b, c)
-
-    corners = {i for i, v in data.items() if len(v) == 2}
-    cc: int
+def manhattan(
+    data: defaultdict[int, set[int]], points: tuple[Vec2[int], ...]
+) -> int:  # the manhattan distance from (0, 0) of point 2026
+    corners: set[int] = {i for i, v in data.items() if len(v) == 2}
     for corner in corners:
+        # find the bottom right corner
         if (
-            (k := sum(one) + d(data, corner, 1))
-            == sum(two) + d(data, corner, 2)
-            == sum(three) + d(data, corner, 3)
+            len(
+                set([k := sum(p) + d(data, corner, i) for i, p in enumerate(points, 1)])
+            )
+            == 1
         ):
-            cc = corner
-            break
+            # compliment of 2026's distance to the bottom right corner
+            return k - d(data, corner, 2026)
+    return -1
 
-    print(corners)
 
-    opts: list[tuple[int, int]] = []
+def solve(data: defaultdict[int, set[int]]) -> str:
+    checks: list[tuple[Vec2[int], int]] = list(
+        zip(
+            points := ((47, 30), (29, 59), (56, 35)),
+            (d(data, i, 2026) for i in range(1, 4)),
+        )
+    )
+    xy: int = manhattan(data, points)
 
-    for y in range(100):
-        for x in range(100):
-            p = (x, y)
-            if (
-                dxy(p, one) == a
-                and dxy(p, two) == b
-                and dxy(p, three) == c
-                and p[0] + p[1] == k - d(data, cc, 2026)
-            ):
-                opts.append(p)
+    opts: list[Vec2[int]] = [
+        x
+        for p in product(range(100), repeat=2)
+        if all(dxy(x := cast(Vec2[int], p), a) == dst for a, dst in checks)
+        and xy == sum(p)
+    ]
 
-    print(opts)
-    return 0
+    return f"{opts[0]}"[1:-1].replace(" ", "")
 
 
 if __name__ == "__main__":
