@@ -9,7 +9,7 @@ def solve(data: defaultdict[int, set[int]]) -> int:
     a: int = {i for i, v in data.items() if len(v) == 2}.pop()
     n: int = a
     for _ in range(int(math.sqrt(len(data))) // 2):
-        nxt = [
+        nxt: int = [
             i
             for i, k in data.items()
             if len(data[n].intersection(k)) == 2 and i != n and not seen.intersection(k)
