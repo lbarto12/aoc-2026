@@ -1,6 +1,5 @@
 from collections import defaultdict, deque
-from itertools import combinations, product
-from tabnanny import check
+from itertools import product
 from typing import cast
 
 from utils.types import Vec2
