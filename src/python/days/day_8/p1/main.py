@@ -8,7 +8,6 @@ def solve(data: Input) -> str:
     n: int = 0
     while len(res) <= data.start + data.length:
         res += res[n : 2 * n + 1][::-1]
-        print(res)
         n += 1
 
     return res[data.start - 1 : data.start - 1 + data.length]
