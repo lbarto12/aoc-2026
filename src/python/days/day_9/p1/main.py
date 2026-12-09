@@ -7,7 +7,6 @@ def solve(data: list[list[str]]) -> int:
 
     data = deduce_p1(data)
 
-    print(*["".join(i) for i in data], sep="\n")
     return score(data)
 
 
