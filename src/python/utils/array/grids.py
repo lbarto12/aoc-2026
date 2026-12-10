@@ -1,7 +1,7 @@
 from collections.abc import Generator, Iterable
 
 from utils.tuples.transform import t_add
-from utils.types import P2D, Grid
+from utils.types import P2D, Grid, MutableGrid
 
 
 def adjacent(pos: P2D) -> Generator[tuple[int, int]]:
@@ -25,7 +25,7 @@ def getxy[T](arr: Grid[T], pos: P2D) -> T:
     return arr[pos[1]][pos[0]]
 
 
-def setxy[T](arr: Grid[T], pos: P2D, val: T):
+def setxy[T](arr: MutableGrid[T], pos: P2D, val: T):
     arr[pos[1]][pos[0]] = val
 
 
