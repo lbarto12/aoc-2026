@@ -3,7 +3,7 @@ from days.day_11.types import Expr, If
 
 def load(path: str) -> list[If | Expr]:
     with open(path) as file:
-        lines: list[str] = [i.strip() for i in file.readlines()]
+        lines: list[str] = [i.strip() for i in file]
 
         res: list[If | Expr] = []
 

@@ -8,12 +8,12 @@ def solve(data: list[If | Expr]) -> int:
 
     for line in data:
         if type(line) is If:
-            exec(
+            exec(  # noqa: S102
                 f"if {line.cond}: {line.expr}",
                 scope,
             )
         else:
-            exec(
+            exec(  # noqa: S102
                 f"{line}",
                 locals=scope,
             )

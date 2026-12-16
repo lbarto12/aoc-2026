@@ -1,12 +1,12 @@
-from ..load import load
 import heapq
-
 from collections import deque
 from math import prod
 
 from utils.array.grids import getxy
 from utils.tuples.transform import t_add
 from utils.types import Vec2
+
+from ..load import load
 
 DIRS: tuple[Vec2[int], ...] = ((1, 0), (-1, 0), (0, 1), (0, -1))
 

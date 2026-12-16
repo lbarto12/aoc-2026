@@ -1,5 +1,5 @@
-from collections import deque
 import re
+from collections import deque
 from typing import cast
 
 from days.day_7.types import Equation
@@ -9,7 +9,7 @@ from utils.types import Vec2
 
 def load(path: str) -> dict[str, Vec2[int]]:
     with open(path) as file:
-        lines: list[str] = [i.strip() for i in file.readlines()]
+        lines: list[str] = [i.strip() for i in file]
 
         result: dict[str, Vec2[int]] = {}
 
@@ -22,11 +22,11 @@ def load(path: str) -> dict[str, Vec2[int]]:
             line: str = q.popleft()
 
             if "at" in line:
-                id: str = line.split(" ")[0]
+                id: str = line.split(" ")[0]  # pyright: ignore[reportRedeclaration]
                 left, right = cast(Vec2[str], re.findall(r"(\d+),(\d+)", line)[0])
                 result[id] = (int(left), int(right))
             elif "from" in line:
-                split: list[str] = line.split(" ")
+                split: list[str] = line.split(" ")  # pyright: ignore[reportRedeclaration]
                 id: str = split[0]
                 ref: str = split[-1]
                 if ref not in result:

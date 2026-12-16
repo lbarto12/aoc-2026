@@ -36,9 +36,7 @@ def manhattan(
     for corner in corners:
         # find the bottom right corner
         if (
-            len(
-                set([k := sum(p) + d(data, corner, i) for i, p in enumerate(points, 1)])
-            )
+            len({k := sum(p) + d(data, corner, i) for i, p in enumerate(points, 1)})
             == 1
         ):
             # compliment of 2026's distance to the bottom right corner

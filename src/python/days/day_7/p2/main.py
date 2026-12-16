@@ -1,8 +1,8 @@
-from ..load import load_p2
-from ..types import Equation
-
 import numpy as np
 import numpy.typing as npt
+
+from ..load import load_p2
+from ..types import Equation
 
 # def get_same(relations: dict[str, list[str]], line: str, slf: str) -> list[str]:
 #     res: list[str] = []

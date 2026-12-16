@@ -5,7 +5,7 @@ def load(path: str) -> defaultdict[int, set[int]]:
     with open(path) as file:
         result: defaultdict[int, set[int]] = defaultdict(set)
 
-        lines: list[str] = [i.strip() for i in file.readlines()]
+        lines: list[str] = [i.strip() for i in file]
 
         for line in lines:
             l, r = line.split("-")

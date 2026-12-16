@@ -1,7 +1,10 @@
+from days.day_12.types import Room
+
 from ..load import load
 
 
-def solve(data) -> int:
+def solve(data: list[Room]) -> int:
+    print("yay!")
     return 0
 
 

@@ -1,11 +1,9 @@
 from math import isqrt
-from random import seed
 
+from days.day_8.types import Input
 from utils.types import Vec2
 
 from ..load import load
-
-from days.day_8.types import Input
 
 # the string will always end with the character we were last starting on
 # the size of the string will be at least some large triangular number

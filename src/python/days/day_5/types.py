@@ -1,4 +1,3 @@
-from typing import Callable
-
+from collections.abc import Callable
 
 type Button = Callable[[str], str]

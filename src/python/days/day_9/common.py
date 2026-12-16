@@ -29,26 +29,34 @@ def options(data: list[list[str]], p: Vec2[int]) -> set[str]:
 
     opts: set[str] = set()
 
-    if sides[l] in {"F", "L", "-"} and sides[r] in {"7", "J", "-"}:
-        opts.add("-")
-    elif sides[t] in {None, "L", "J", "-", "#"} and sides[b] in {
-        None,
-        "F",
-        "7",
-        "-",
-        "#",
-    }:
+    if (
+        sides[l] in {"F", "L", "-"}
+        and sides[r] in {"7", "J", "-"}
+        or sides[t] in {None, "L", "J", "-", "#"}
+        and sides[b]
+        in {
+            None,
+            "F",
+            "7",
+            "-",
+            "#",
+        }
+    ):
         opts.add("-")
 
-    if sides[t] in {"F", "7", "|"} and sides[b] in {"L", "J", "|"}:
-        opts.add("|")
-    elif sides[l] in {None, "7", "J", "|", "#"} and sides[r] in {
-        None,
-        "F",
-        "L",
-        "|",
-        "#",
-    }:
+    if (
+        sides[t] in {"F", "7", "|"}
+        and sides[b] in {"L", "J", "|"}
+        or sides[l] in {None, "7", "J", "|", "#"}
+        and sides[r]
+        in {
+            None,
+            "F",
+            "L",
+            "|",
+            "#",
+        }
+    ):
         opts.add("|")
 
     if sides[l] in {None, "|", "7", "J", "#"}:

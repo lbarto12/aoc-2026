@@ -1,6 +1,6 @@
-from ..load import load
-
 from days.day_8.types import Input
+
+from ..load import load
 
 
 def solve(data: Input) -> str:

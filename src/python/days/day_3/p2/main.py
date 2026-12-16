@@ -18,7 +18,7 @@ def solve(data: list[str]) -> int:
         (x, y) for x, row in enumerate(data) for y, c in enumerate(row) if c == "#"
     }
 
-    it: list[Vec2[int]] = sorted(list(trees), key=lambda x: (x[1], x[0]))
+    it: list[Vec2[int]] = sorted(trees, key=lambda x: (x[1], x[0]))
     return sum(has_square(trees, a, b) for a, b in combinations(it, 2) if b[0] > a[0])
 
 
