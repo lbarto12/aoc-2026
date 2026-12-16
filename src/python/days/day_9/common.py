@@ -76,47 +76,6 @@ def options(data: list[list[str]], p: Vec2[int]) -> set[str]:
     return opts
 
 
-L, R, T, B = (-1, 0), (1, 0), (0, -1), (0, 1)
-OPP = {L: R, R: L, T: B, B: T}
-OPEN = {"|": {T, B}, "-": {L, R}, "L": {T, R}, "J": {T, L}, "7": {B, L}, "F": {B, R}}
-
-
-def piece(data, assigned, q):
-    if not in_bounds(data, q):
-        return None
-    return assigned.get(q) or getxy(data, q)
-
-
-def options_p2(data, p, assigned):
-    opts = set()
-    for shape, dirs in OPEN.items():
-        for d in (L, R, T, B):
-            n = piece(data, assigned, t_add(d, p))
-            if n == ".":
-                continue
-            points_back = n in OPEN and OPP[d] in OPEN[n]
-            if (d in dirs) != points_back:
-                break
-        else:
-            opts.add(shape)
-    return opts
-
-
-def loop_length(data, assigned, start):
-    """Length of the closed loop through start, or None if the path hits an unfilled dot."""
-    prev = start
-    cur = t_add(next(iter(OPEN[piece(data, assigned, start)])), start)
-    length = 1
-    while cur != start:
-        c = piece(data, assigned, cur)
-        if c not in OPEN:
-            return None  # still open
-        nxt = next(t_add(e, cur) for e in OPEN[c] if t_add(e, cur) != prev)
-        prev, cur = cur, nxt
-        length += 1
-    return length
-
-
 def deduce_p1(i: list[list[str]]) -> list[list[str]]:
     data: list[list[str]] = deepcopy(i)
 
