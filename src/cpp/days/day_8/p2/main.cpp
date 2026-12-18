@@ -6,7 +6,9 @@
 using namespace aoc;
 
 vec2<size_t> getStep(size_t p) {
-    size_t m = std::sqrt(8 * (p - 1) + 1) / 2;
+    size_t m = (std::sqrt(8 * p + 1) - 1) / 2;
+    while (m * (m + 1) / 2 >= p) --m;
+    while ((m + 1) * (m + 2) / 2 < p) ++m;
     return {m + 1, p - m * (m + 1) / 2};
 }
 
@@ -16,7 +18,7 @@ str solve(Input data) {
 
     vec<size_t> positions;
 
-    for (size_t p = data.start; p < data.start + data.length; ++p) {
+    for (size_t p = start; p < start + data.length; ++p) {
         size_t f = p;
         while (f > n_s) {
             const auto& [step, off] = getStep(f - n_s);
